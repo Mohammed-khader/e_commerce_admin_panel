@@ -1,12 +1,12 @@
 class UpdateProductModel {
   final String name;
-  String image;
+  String? image;
   final String description;
   final double price;
 
   UpdateProductModel({
     required this.name,
-    required this.image,
+    this.image,
     required this.description,
     required this.price,
   });

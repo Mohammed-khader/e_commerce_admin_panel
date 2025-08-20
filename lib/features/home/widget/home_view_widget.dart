@@ -57,6 +57,7 @@ class _HomeViewWidget extends StatelessWidget {
                                   ? const Icon(Icons.add_a_photo_outlined,
                                       size: 80)
                                   : Image.file(
+                                      width: 85,
                                       File(cubit.image!.path),
                                     ),
                             ),

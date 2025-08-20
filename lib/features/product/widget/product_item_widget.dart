@@ -1,32 +1,43 @@
 part of '../view/product_view.dart';
 
 class _ProductItemWidget extends StatelessWidget {
-  const _ProductItemWidget({required this.product});
+  const _ProductItemWidget(
+      {required this.product, required this.categoryID, required this.cubit});
   final ProductModel product;
-
+  final String categoryID;
+  final ProductCubit cubit;
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(16),
-      child: GestureDetector(
-        onTap: () {
-          Navigator.push(
-              context,
-              MaterialPageRoute(
-                  builder: (context) => ProductDetalisView(product: product)));
-        },
-        child: Card(
-          elevation: 5,
-          child: Container(
-            height: 120,
-            color: Colors.white,
-            child: Row(
-              children: [
-                _getProductImage(),
-                _getProductInfo(),
-                const Spacer(),
-              ],
-            ),
+      child: Card(
+        elevation: 5,
+        child: Container(
+          height: 120,
+          color: Colors.white,
+          child: Row(
+            children: [
+              Expanded(child: _getProductImage()),
+              _getProductInfo(),
+              const Spacer(),
+              CustomButtons(
+                  text: 'Edit',
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => BlocProvider.value(
+                          value: cubit,
+                          child: ProductDetalisView(
+                              product: product, categoryID: categoryID),
+                        ),
+                      ),
+                    );
+                  },
+                  height: 50,
+                  width: 50),
+              const SizedBox(width: 15)
+            ],
           ),
         ),
       ),
@@ -34,7 +45,7 @@ class _ProductItemWidget extends StatelessWidget {
   }
 
   Widget _getProductImage() {
-    return Image.network(width: 120, product.image);
+    return Image.network(width: 120, product.image ?? '');
   }
 
   Widget _getProductInfo() {

@@ -1,7 +1,7 @@
 class ProductModel {
   String? id;
   final String name;
-  String image;
+  String? image;
   final String description;
   final double price;
 

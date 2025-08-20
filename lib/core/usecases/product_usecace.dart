@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dartz/dartz.dart';
 import 'package:e_commerce_admin_panel/core/models/products/product_model.dart';
+import 'package:e_commerce_admin_panel/core/models/products/update_product_model.dart';
 import 'package:e_commerce_admin_panel/core/services/upload_image_service.dart';
 
 class ProductUsecase {
@@ -48,6 +49,36 @@ class ProductUsecase {
         productModel.add(ProductModel.fromJson(element.data()));
       }
       return Right(productModel);
+    } on FirebaseException catch (e) {
+      return Left(e.message ?? '');
+    }
+  }
+
+  Future<Either<String, String>> updateProduct(
+      String categoryID, String productID, UpdateProductModel product) async {
+    try {
+      FirebaseFirestore.instance
+          .collection('categories')
+          .doc(categoryID)
+          .collection('products')
+          .doc(productID)
+          .update(product.toJson());
+      return const Right('The Product has been successfully updated');
+    } on FirebaseException catch (e) {
+      return Left(e.message ?? '');
+    }
+  }
+
+  Future<Either<String, String>> deleteProduct(
+      String categoryID, String productID) async {
+    try {
+      FirebaseFirestore.instance
+          .collection('categories')
+          .doc(categoryID)
+          .collection('products')
+          .doc(productID)
+          .delete();
+      return const Right('The Product has been successfully Deleted');
     } on FirebaseException catch (e) {
       return Left(e.message ?? '');
     }

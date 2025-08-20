@@ -1,6 +1,7 @@
 import 'package:e_commerce_admin_panel/core/models/products/product_model.dart';
 import 'package:e_commerce_admin_panel/core/theme/app_colors.dart';
 import 'package:e_commerce_admin_panel/core/theme/app_padding.dart';
+import 'package:e_commerce_admin_panel/core/widgets/buttons/custom_buttons.dart';
 import 'package:e_commerce_admin_panel/features/product/view_model/product_cubit.dart';
 import 'package:e_commerce_admin_panel/features/product/view_model/product_states.dart';
 import 'package:e_commerce_admin_panel/features/product_details/view/product_detalis_view.dart';
@@ -34,6 +35,7 @@ class ProductView extends StatelessWidget {
                 itemBuilder: (context, index) {
                   return _ProductItemWidget(
                     product: cubit.product[index],
+                    categoryID: caregoryId, cubit: cubit,
                   );
                 },
               ),
